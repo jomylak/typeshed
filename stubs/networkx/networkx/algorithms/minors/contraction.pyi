@@ -29,7 +29,7 @@ identified_nodes = contracted_nodes
 @_dispatchable
 def contracted_edge(
     G: Graph[_Node],
-    edge: tuple[Incomplete],
+    edge: tuple[Incomplete, Incomplete],
     self_loops: bool = True,
     copy: bool = True,
     *,
