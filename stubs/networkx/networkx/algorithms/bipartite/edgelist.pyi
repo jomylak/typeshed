@@ -12,11 +12,11 @@ def write_edgelist(
     path: StrPath | SupportsWrite[bytes],
     comments: str = "#",
     delimiter: str = " ",
-    data: bool = True,
+    data: bool | Collection[str] = True,
     encoding: str = "utf-8",
 ) -> None: ...
 @_dispatchable
-def generate_edgelist(G: Graph[_Node], delimiter: str = " ", data: bool = True) -> Generator[str]: ...
+def generate_edgelist(G: Graph[_Node], delimiter: str = " ", data: bool | Collection[str] = True) -> Generator[str]: ...
 @_dispatchable
 def parse_edgelist(
     lines: Iterable[str],

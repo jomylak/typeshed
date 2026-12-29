@@ -1,5 +1,5 @@
 from _typeshed import Incomplete, StrPath, SupportsRead, SupportsWrite
-from collections.abc import Generator, Iterable
+from collections.abc import Collection, Generator, Iterable
 
 from networkx.classes.graph import Graph, _Node
 from networkx.utils.backends import _dispatchable
@@ -13,13 +13,13 @@ __all__ = [
     "write_weighted_edgelist",
 ]
 
-def generate_edgelist(G: Graph[_Node], delimiter: str = " ", data: bool = True) -> Generator[Incomplete]: ...
+def generate_edgelist(G: Graph[_Node], delimiter: str = " ", data: bool | Collection[str] = True) -> Generator[Incomplete]: ...
 def write_edgelist(
     G: Graph[_Node],
     path: StrPath | SupportsWrite[bytes],
     comments: str = "#",
     delimiter: str = " ",
-    data: bool = True,
+    data: bool | Collection[str] = True,
     encoding: str = "utf-8",
 ) -> None: ...
 @_dispatchable
@@ -29,7 +29,7 @@ def parse_edgelist(
     delimiter: str | None = None,
     create_using: Graph[Incomplete] | type[Graph[Incomplete]] | None = None,
     nodetype: type[Incomplete] | None = None,
-    data: bool = True,
+    data: bool | Collection[tuple[str, type[Incomplete]]] = True,
 ) -> Graph[Incomplete]: ...
 @_dispatchable
 def read_edgelist(
@@ -38,7 +38,7 @@ def read_edgelist(
     delimiter: str | None = None,
     create_using: Graph[Incomplete] | type[Graph[Incomplete]] | None = None,
     nodetype=None,
-    data: bool = True,
+    data: bool | Collection[tuple[str, type[Incomplete]]] = True,
     edgetype=None,
     encoding: str = "utf-8",
 ) -> Graph[Incomplete]: ...
