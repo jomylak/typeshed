@@ -51,7 +51,7 @@ class tqdm_slack(tqdm_auto[_T]):
         gui: bool = ...,
         *,
         token: str | None = None,
-        channel: int | None = None,
+        channel: str | int | None = None,
         **kwargs,
     ) -> None: ...
     @overload
@@ -85,7 +85,7 @@ class tqdm_slack(tqdm_auto[_T]):
         gui: bool = ...,
         *,
         token: str | None = None,
-        channel: int | None = None,
+        channel: str | int | None = None,
         **kwargs,
     ) -> None: ...
 
